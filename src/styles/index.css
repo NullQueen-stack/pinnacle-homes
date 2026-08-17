@@ -1,0 +1,206 @@
+/* ============================================================
+   PINNACLE HOMES — design system
+   Palette: limestone paper / graphite ink / desaturated bronze.
+   Type:    Archivo (expanded grotesque display) + Inter (body)
+            + JetBrains Mono (labels, indices, data).
+   ============================================================ */
+
+:root {
+  /* ---- Colour ---- */
+  --bg: #f1efea;              /* limestone paper */
+  --surface: #e6e3dc;         /* recessed panel */
+  --text: #14161a;            /* graphite ink */
+  --muted: #6e727a;
+  --accent: #9c7c4e;          /* desaturated bronze, used sparingly */
+  --border: rgba(20, 22, 26, 0.14);
+  --border-strong: rgba(20, 22, 26, 0.28);
+
+  /* Dark sections invert the same system */
+  --ink: #0b0d10;
+  --ink-soft: #12151a;
+  --ink-text: #efede8;
+  --ink-muted: rgba(239, 237, 232, 0.56);
+  --ink-border: rgba(239, 237, 232, 0.16);
+
+  /* ---- Type ---- */
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --step-display: clamp(2.75rem, 8.2vw, 8rem);
+  --step-h2: clamp(2rem, 5.4vw, 4.75rem);
+  --step-body: clamp(0.95rem, 1.05vw, 1.0625rem);
+  --step-label: clamp(0.625rem, 0.78vw, 0.75rem);
+
+  /* ---- Layout ---- */
+  --edge: clamp(20px, 5vw, 76px);
+  --header-h: clamp(64px, 8vh, 88px);
+  --menu-btn: 46px;
+  --radius: 4px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  overflow-x: clip;               /* clip, not hidden — keeps position:sticky working */
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root { position: relative; width: 100%; }
+
+.app { position: relative; width: 100%; }
+
+/* While the intro film plays, the page must not scroll behind it. */
+.app.is-loading { height: 100vh; overflow: hidden; }
+
+img, video { display: block; max-width: 100%; }
+
+button { font: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Type primitives ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 600;
+  font-size: var(--step-display);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 110;
+  font-weight: 600;
+  font-size: var(--step-h2);
+  line-height: 0.94;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label--accent { color: var(--accent); }
+
+.lede {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Section scaffolding ---------- */
+
+.section {
+  position: relative;
+  padding: clamp(88px, 13vh, 168px) 0;
+}
+
+.section--light { background: var(--bg); color: var(--text); }
+.section--dark { background: var(--ink); color: var(--ink-text); }
+
+.section--dark .label { color: var(--ink-muted); }
+.section--dark .label--accent { color: var(--accent); }
+
+.shell {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+
+/* The section index doubles as a rule — it is the drawing-sheet datum. */
+.section-index {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-bottom: clamp(28px, 4vh, 52px);
+}
+
+.section-index__rule {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  transform-origin: left center;
+}
+
+.section--dark .section-index__rule { background: var(--ink-border); }
+
+/* ---------- Masked line reveal ---------- */
+
+.reveal-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+
+.reveal-line > span {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  transition: transform 1.05s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.is-inview .reveal-line > span { transform: translate3d(0, 0, 0); }
+
+/* ---------- Generic fade/rise reveal ---------- */
+
+.rise {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.is-inview .rise, .rise.is-inview { opacity: 1; transform: none; }
+
+/* ---------- Reduced motion ---------- */
+
+[data-motion='reduced'] .reveal-line > span { transform: none; }
+[data-motion='reduced'] .rise { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

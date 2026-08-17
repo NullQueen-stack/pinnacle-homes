@@ -1,0 +1,134 @@
+/* ============================================================
+   Hero — a sticky plate that the About section rises over
+   ============================================================ */
+
+/* The stage is taller than the viewport; the hero sticks to the top for the
+   difference, which is the scroll budget for the recede-and-frame transform.
+   About then scrolls up over the still-stuck hero — no JS pinning involved. */
+.hero-stage {
+  position: relative;
+  height: 178svh;
+  z-index: 0;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--ink-text);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: center 42%;
+  will-change: transform, filter;
+  border-radius: 0;
+}
+
+.hero__video .videobg__video,
+.hero__video .videobg__poster {
+  animation: kenburns 30s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 13, 16, 0.42) 0%, transparent 26%),
+    linear-gradient(8deg, rgba(11, 13, 16, 0.88) 0%, rgba(11, 13, 16, 0.34) 38%, transparent 68%);
+}
+
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 42%, rgba(11, 13, 16, 0.55) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* ---- Ambient dust ---- */
+
+.hero__dust { position: absolute; inset: 0; overflow: hidden; }
+
+.hero__dust span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 248, 232, 0.65);
+  filter: blur(0.4px);
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  opacity: 0;
+}
+
+@keyframes drift {
+  0% { transform: translate3d(0, 26px, 0) scale(var(--s, 1)); opacity: 0; }
+  22% { opacity: 0.5; }
+  70% { opacity: 0.32; }
+  100% { transform: translate3d(18px, -70px, 0) scale(var(--s, 1)); opacity: 0; }
+}
+
+/* ---- Scroll cue ---- */
+
+.hero__cue {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(28px, 5vh, 52px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  color: var(--ink-text);
+}
+
+.hero__cue-label { color: rgba(239, 237, 232, 0.7); }
+
+.hero__cue-track {
+  position: relative;
+  display: block;
+  width: clamp(58px, 8vw, 104px);
+  height: 1px;
+  background: rgba(239, 237, 232, 0.22);
+  overflow: hidden;
+}
+
+.hero__cue-line {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: cue 2.4s var(--ease-io) infinite;
+}
+
+@keyframes cue {
+  0% { transform: translateX(-100%); }
+  55% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+.hero__cue:hover .hero__cue-label { color: var(--ink-text); }
+
+/* ---- Narrow screens ---- */
+
+@media (max-width: 720px) {
+  .hero-stage { height: 138svh; }
+}
+
+/* ---- Reduced motion: no sticky recede, no drift, no Ken Burns ---- */
+
+[data-motion='reduced'] .hero-stage { height: auto; }
+[data-motion='reduced'] .hero { position: relative; }
+[data-motion='reduced'] .hero__video .videobg__video,
+[data-motion='reduced'] .hero__video .videobg__poster { animation: none; transform: none; }
+[data-motion='reduced'] .hero__cue-line { animation: none; transform: none; }

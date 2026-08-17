@@ -1,0 +1,129 @@
+/* ============================================================
+   Banner — statement plate, then an image that travels over it
+
+   .banner__caption is position: sticky, so once its top edge reaches the
+   viewport it stops moving and stays there. .banner__frame follows it in
+   normal flow with a higher stacking level, so it scrolls up and passes
+   over the pinned caption. The caption is fully visible until the image
+   physically covers it — no fade, no scroll-jacking.
+   ============================================================ */
+
+.banner {
+  position: relative;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--ink-text);
+}
+
+/* ---- The pinned caption ---- */
+
+.banner__caption {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.banner__caption-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  will-change: transform;
+}
+
+/* A single soft bronze wash so the plate is not a flat black rectangle. */
+.banner__caption-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(78% 60% at 18% 42%, rgba(156, 124, 78, 0.16) 0%, transparent 62%),
+    radial-gradient(60% 50% at 88% 88%, rgba(156, 124, 78, 0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---- The image plate that rides over it ---- */
+
+.banner__frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  height: clamp(460px, 92svh, 940px);
+  border-radius: clamp(14px, 2vw, 26px) clamp(14px, 2vw, 26px) 0 0;
+  box-shadow: 0 -48px 110px rgba(0, 0, 0, 0.62);
+}
+
+.banner__media {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  overflow: hidden;
+}
+
+.banner__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  will-change: transform;
+}
+
+.banner__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(11, 13, 16, 0.72) 0%, rgba(11, 13, 16, 0.24) 38%, rgba(11, 13, 16, 0.12) 62%, rgba(11, 13, 16, 0.44) 100%);
+}
+
+.banner__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 60%, transparent 46%, rgba(11, 13, 16, 0.6) 100%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ---- Type ---- */
+
+.banner__kicker-wrap { overflow: hidden; padding-bottom: clamp(18px, 2.6vh, 30px); }
+
+.banner__kicker { display: inline-block; color: var(--accent); }
+
+.banner__heading {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 112;
+  font-weight: 600;
+  font-size: clamp(2.15rem, 6.2vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  max-width: 20ch;
+}
+
+.banner__rule-wrap { overflow: hidden; margin-top: clamp(28px, 4.5vh, 52px); }
+
+.banner__rule {
+  display: block;
+  width: clamp(64px, 9vw, 132px);
+  height: 1px;
+  background: rgba(239, 237, 232, 0.34);
+  transform-origin: left center;
+}
+
+@media (max-width: 720px) {
+  .banner__caption { height: 82svh; min-height: 420px; }
+  .banner__frame { height: clamp(420px, 80svh, 680px); }
+  .banner__heading { max-width: 15ch; }
+}
+
+/* ---- Reduced motion: the pin stays, the drift does not ---- */
+
+[data-motion='reduced'] .banner__image,
+[data-motion='reduced'] .banner__caption-inner { transform: none !important; }
